@@ -183,3 +183,34 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #1: Torneos
+-- =====================================================================
+INSERT INTO tournament(id, name, start_date, city, max_players, entry_fee, status) VALUES
+    (1, 'Sevilla Open 2026',     '2026-03-14', 'Sevilla', 8,  20.0, 'FINISHED'),
+    (2, 'Torneo Blitz Triana',   '2026-05-02', 'Sevilla', 6,  10.0, 'FINISHED'),
+    (3, 'Memorial Capablanca',   '2026-09-20', 'Madrid',  10, 35.0, 'ONGOING'),
+    (4, 'Copa Navidad Express',  '2026-12-20', 'Cadiz',   4,  15.0, 'OPEN'),
+    (5, 'Gran Prix Andalucia',   '2027-02-10', 'Malaga',  12, 50.0, 'OPEN'),
+    (6, 'Torneo Escolar Huelva', '2027-04-05', 'Huelva',  16, 0.0,  'OPEN');
+
+-- player1=4, player2=5, player3=6, player4=7, player5=8, player6=9, player7=10, player8=11, player9=12, player10=13
+INSERT INTO registration(id, tournament_id, player_id, registration_date, elo_at_registration) VALUES
+    (1,  1, 4,  '2026-02-01', 1850),
+    (2,  1, 5,  '2026-02-03', 1720),
+    (3,  1, 6,  '2026-02-10', 2010),
+    (4,  1, 7,  '2026-03-01', 1600),
+    (5,  2, 4,  '2026-04-15', 1860),
+    (6,  2, 8,  '2026-04-20', 1500),
+    (7,  2, 9,  '2026-04-28', 1450),
+    (8,  3, 5,  '2026-08-01', 1730),
+    (9,  3, 6,  '2026-08-02', 2020),
+    (10, 3, 10, '2026-08-10', 2100),
+    (11, 3, 11, '2026-09-01', 1980),
+    (12, 3, 12, '2026-09-15', 1900),
+    (13, 4, 4,  '2026-11-20', 1875),
+    (14, 4, 6,  '2026-11-22', 2030),
+    (15, 4, 13, '2026-12-01', 1400),
+    (16, 5, 6,  '2026-12-01', 2040),
+    (17, 5, 10, '2026-12-02', 2110);
