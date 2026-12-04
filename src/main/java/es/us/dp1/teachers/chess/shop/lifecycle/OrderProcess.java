@@ -1,39 +1,42 @@
 package es.us.dp1.teachers.chess.shop.lifecycle;
 
+import org.jpatterns.gof.StatePattern;
+
+@StatePattern.Context
 public class OrderProcess {
+
+    private OrderState state;
 
     /** Un pedido nuevo empieza siempre en el estado CART. */
     public OrderProcess() {
-        // TODO Ejercicio 2
+        this.state = new CartState();
     }
 
     public void setState(OrderState state) {
-        // TODO Ejercicio 2
+        this.state = state;
     }
 
     public OrderState getState() {
-        // TODO Ejercicio 2
-        return null;
+        return state;
     }
 
     public String getStatusName() {
-        // TODO Ejercicio 2
-        return null;
+        return state.getName();
     }
 
     public void pay() {
-        // TODO Ejercicio 2
+        state.pay(this);
     }
 
     public void ship() {
-        // TODO Ejercicio 2
+        state.ship(this);
     }
 
     public void deliver() {
-        // TODO Ejercicio 2
+        state.deliver(this);
     }
 
     public void cancel() {
-        // TODO Ejercicio 2
+        state.cancel(this);
     }
 }

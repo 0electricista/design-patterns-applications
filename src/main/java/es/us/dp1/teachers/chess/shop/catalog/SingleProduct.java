@@ -1,23 +1,30 @@
 package es.us.dp1.teachers.chess.shop.catalog;
 
+import org.jpatterns.gof.CompositePattern;
+
+@CompositePattern.Leaf
 public class SingleProduct implements CatalogItem {
 
+    private final String name;
+    private final double price;
+
     public SingleProduct(String name, double price) {
-        // TODO Ejercicio 2
+        this.name = name;
+        this.price = price;
     }
 
     @Override
     public String getName() {
-        return null;
+        return name;
     }
 
     @Override
     public double getPrice() {
-        return 0;
+        return price;
     }
 
     @Override
     public int countProducts() {
-        return 0;
+        return 1;
     }
 }

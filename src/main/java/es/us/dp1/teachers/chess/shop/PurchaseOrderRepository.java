@@ -9,7 +9,12 @@ import es.us.dp1.teachers.chess.user.User;
 
 public interface PurchaseOrderRepository extends CrudRepository<PurchaseOrder, Integer> {
 
-    // Ejercicio 1: modifique esta consulta
-    @Query("SELECT u FROM User u")
+    @Query("""
+            SELECT l.order.buyer FROM OrderLine l
+            WHERE l.order.status IN ?1
+            GROUP BY l.order.buyer
+            HAVING SUM(l.quantity * l.unitPrice) >= ?2
+            ORDER BY SUM(l.quantity * l.unitPrice) DESC
+            """)
     List<User> findTopBuyers(List<OrderStatus> statuses, Double minSpent);
 }

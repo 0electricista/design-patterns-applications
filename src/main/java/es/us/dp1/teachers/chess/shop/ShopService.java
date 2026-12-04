@@ -47,5 +47,8 @@ public class ShopService {
         return lineRepository.save(line);
     }
 
-    // Ejercicio 1: añada aquí el método getTopBuyers
+    @Transactional(readOnly = true)
+    public List<es.us.dp1.teachers.chess.user.User> getTopBuyers(List<OrderStatus> statuses, Double minSpent) {
+        return orderRepository.findTopBuyers(statuses, minSpent);
+    }
 }
