@@ -183,3 +183,30 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #2: Academia de ajedrez
+-- =====================================================================
+INSERT INTO coach(id, name, hourly_rate) VALUES
+    (1, 'Judit Ruiz',  40.0),
+    (2, 'Pablo Marin', 25.0),
+    (3, 'Elena Sanz',  60.0),
+    (4, 'Tomas Vidal', 30.0);
+
+INSERT INTO course(id, title, level, price, start_date, coach_id) VALUES
+    (1, 'Aperturas para principiantes', 'BEGINNER',     60.0,  '2026-10-01', 2),
+    (2, 'Finales basicos',              'BEGINNER',     45.0,  '2026-11-05', 1),
+    (3, 'Tactica de combinacion',       'INTERMEDIATE', 90.0,  '2026-10-15', 1),
+    (4, 'Estrategia posicional',        'INTERMEDIATE', 120.0, '2027-01-10', 3),
+    (5, 'Preparacion de torneos',       'ADVANCED',     200.0, '2027-02-01', 3),
+    (6, 'Mates elementales',            'BEGINNER',     30.0,  '2027-01-20', 2),
+    (7, 'Defensa siciliana',            'INTERMEDIATE', 75.0,  '2027-03-01', 2);
+
+-- player1=4 ... player10=13
+INSERT INTO course_students(course_id, student_id) VALUES
+    (1, 4), (1, 5), (1, 6),
+    (2, 7), (2, 8),
+    (3, 4), (3, 9), (3, 10), (3, 11),
+    (4, 5), (4, 12),
+    (5, 6), (5, 10), (5, 13),
+    (6, 8), (6, 9), (6, 12), (6, 13), (6, 7);
