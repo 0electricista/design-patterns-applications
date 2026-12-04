@@ -1,8 +1,11 @@
 package es.us.dp1.teachers.chess.academy.plans;
 
+import org.jpatterns.gof.BuilderPattern;
+
 import lombok.Getter;
 import lombok.Setter;
 
+@BuilderPattern.Product
 @Getter
 @Setter
 public class TrainingPlan {
@@ -18,7 +21,6 @@ public class TrainingPlan {
 
     /** Precio total = semanas × sesiones/semana × precio por sesión (+50 € si incluye torneo final). */
     public double getTotalPrice() {
-        // TODO Ejercicio 2
-        return 0;
+        return weeks * sessionsPerWeek * pricePerSession + (finalTournament ? 50 : 0);
     }
 }

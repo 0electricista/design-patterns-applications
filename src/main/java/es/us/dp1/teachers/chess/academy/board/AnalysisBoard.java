@@ -1,10 +1,13 @@
 package es.us.dp1.teachers.chess.academy.board;
 
+import org.jpatterns.gof.CommandPattern;
+
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+@CommandPattern.Receiver
 /** Pizarra de análisis que usa el entrenador durante una clase. Se proporciona ya implementada. */
 public class AnalysisBoard {
 

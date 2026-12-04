@@ -29,5 +29,8 @@ public class AcademyService {
         return courseRepository.findByCoachIdOrderByStartDateAsc(coachId);
     }
 
-    // Ejercicio 1: añada aquí el método getCoursesByLevelAndMaxCoachRate
+    @Transactional(readOnly = true)
+    public List<Course> getCoursesByLevelAndMaxCoachRate(CourseLevel level, Double maxRate, Integer minStudents) {
+        return courseRepository.findCoursesByLevelAndMaxCoachRate(level, maxRate, minStudents);
+    }
 }

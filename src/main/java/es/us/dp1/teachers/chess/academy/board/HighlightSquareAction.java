@@ -1,18 +1,28 @@
 package es.us.dp1.teachers.chess.academy.board;
 
+import org.jpatterns.gof.CommandPattern;
+
+@CommandPattern.ConcreteCommand
 public class HighlightSquareAction implements BoardAction {
 
+    private final AnalysisBoard board;
+    private final String square;
+    private boolean changed = false;
+
     public HighlightSquareAction(AnalysisBoard board, String square) {
-        // TODO Ejercicio 2
+        this.board = board;
+        this.square = square;
     }
 
     @Override
     public void execute() {
-        // TODO Ejercicio 2
+        changed = board.highlight(square);
     }
 
     @Override
     public void undo() {
-        // TODO Ejercicio 2
+        // Solo deshacemos si esta acción resaltó realmente la casilla
+        if (changed)
+            board.unhighlight(square);
     }
 }

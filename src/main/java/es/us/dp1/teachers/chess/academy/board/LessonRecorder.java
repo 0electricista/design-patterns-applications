@@ -1,17 +1,26 @@
 package es.us.dp1.teachers.chess.academy.board;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+import org.jpatterns.gof.CommandPattern;
+
+@CommandPattern.Invoker
 public class LessonRecorder {
 
+    private final Deque<BoardAction> history = new ArrayDeque<>();
+
     public void run(BoardAction action) {
-        // TODO Ejercicio 2
+        action.execute();
+        history.push(action);
     }
 
     public void undoLast() {
-        // TODO Ejercicio 2
+        if (!history.isEmpty())
+            history.pop().undo();
     }
 
     public int getHistorySize() {
-        // TODO Ejercicio 2
-        return 0;
+        return history.size();
     }
 }
