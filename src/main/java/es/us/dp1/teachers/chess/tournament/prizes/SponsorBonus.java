@@ -1,20 +1,21 @@
 package es.us.dp1.teachers.chess.tournament.prizes;
 
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.ConcreteDecorator
 public class SponsorBonus extends PrizeBonus {
 
     public SponsorBonus(Prize prize) {
-        // TODO Ejercicio 2
+        super(prize);
     }
 
     @Override
     public double getAmount() {
-        // TODO Ejercicio 2
-        return 0;
+        return prize.getAmount() * 1.10;
     }
 
     @Override
     public String getDescription() {
-        // TODO Ejercicio 2
-        return null;
+        return prize.getDescription() + " + patrocinador";
     }
 }

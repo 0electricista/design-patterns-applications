@@ -35,5 +35,8 @@ public class TournamentService {
         return registrationRepository.findByTournamentId(tournamentId);
     }
 
-    // Ejercicio 1: añada aquí el método getTournamentsWithAverageEloAbove
+    @Transactional(readOnly = true)
+    public List<Tournament> getTournamentsWithAverageEloAbove(java.time.LocalDate from, Double minElo) {
+        return tournamentRepository.findTournamentsWithAverageEloAbove(from, minElo);
+    }
 }

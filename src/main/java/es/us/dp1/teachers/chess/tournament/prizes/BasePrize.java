@@ -1,20 +1,23 @@
 package es.us.dp1.teachers.chess.tournament.prizes;
 
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.ConcreteComponent
 public class BasePrize implements Prize {
 
+    private final double amount;
+
     public BasePrize(double amount) {
-        // TODO Ejercicio 2
+        this.amount = amount;
     }
 
     @Override
     public double getAmount() {
-        // TODO Ejercicio 2
-        return 0;
+        return amount;
     }
 
     @Override
     public String getDescription() {
-        // TODO Ejercicio 2
-        return null;
+        return "Premio base";
     }
 }

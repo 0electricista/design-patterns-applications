@@ -2,18 +2,22 @@ package es.us.dp1.teachers.chess.tournament.prizes;
 
 import java.util.List;
 
+import org.jpatterns.gof.StrategyPattern;
+
+@StrategyPattern.Context
 public class PrizeCalculator {
 
+    private PrizeDistribution distribution;
+
     public PrizeCalculator(PrizeDistribution distribution) {
-        // TODO Ejercicio 2
+        this.distribution = distribution;
     }
 
     public void setDistribution(PrizeDistribution distribution) {
-        // TODO Ejercicio 2
+        this.distribution = distribution;
     }
 
     public List<Double> calculatePrizes(double pot) {
-        // TODO Ejercicio 2
-        return List.of();
+        return distribution.distribute(pot);
     }
 }

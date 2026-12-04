@@ -10,7 +10,12 @@ public interface TournamentRepository extends CrudRepository<Tournament, Integer
 
     List<Tournament> findAll();
 
-    // Ejercicio 1: modifique esta consulta
-    @Query("SELECT t FROM Tournament t")
+    @Query("""
+            SELECT r.tournament FROM Registration r
+            WHERE r.tournament.startDate >= ?1
+            GROUP BY r.tournament
+            HAVING AVG(r.eloAtRegistration) > ?2
+            ORDER BY AVG(r.eloAtRegistration) DESC
+            """)
     List<Tournament> findTournamentsWithAverageEloAbove(LocalDate from, Double minElo);
 }
