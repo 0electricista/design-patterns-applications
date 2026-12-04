@@ -183,3 +183,35 @@ INSERT INTO Piece(id, type, color, x_position, y_position, board_id) VALUES
     (120, 'KNIGHT', 'BLACK', 6, 6, 10), -- Nf6
     (121, 'PAWN', 'BLACK', 6, 7, 10), -- g6
     (122, 'QUEEN', 'BLACK', 4, 8, 10);
+
+-- =====================================================================
+-- Simulacro CC2 #3: Tienda de material de ajedrez
+-- =====================================================================
+INSERT INTO product(id, name, category, price, stock) VALUES
+    (1, 'Tablero de torneo',      'BOARD',    35.0, 20),
+    (2, 'Reloj digital DGT',      'CLOCK',    60.0, 5),
+    (3, 'Mi sistema',             'BOOK',     25.0, 12),
+    (4, 'Piezas Staunton',        'BOARD',    45.0, 0),
+    (5, 'Software de analisis',   'SOFTWARE', 80.0, 100),
+    (6, 'Manual de finales',      'BOOK',     30.0, 3);
+
+-- player1=4, player2=5, player3=6, player4=7, player5=8
+INSERT INTO purchase_order(id, buyer_id, order_date, status) VALUES
+    (1, 4, '2026-10-02', 'DELIVERED'),
+    (2, 4, '2026-11-10', 'PAID'),
+    (3, 5, '2026-10-20', 'CANCELLED'),
+    (4, 6, '2026-11-01', 'SHIPPED'),
+    (5, 7, '2026-11-25', 'CART'),
+    (6, 5, '2026-11-28', 'DELIVERED'),
+    (7, 8, '2026-12-01', 'PAID');
+
+INSERT INTO order_line(id, order_id, product_id, quantity, unit_price) VALUES
+    (1, 1, 1, 1, 35.0),
+    (2, 1, 3, 2, 25.0),
+    (3, 2, 2, 1, 60.0),
+    (4, 3, 5, 1, 80.0),
+    (5, 4, 5, 1, 80.0),
+    (6, 4, 6, 1, 30.0),
+    (7, 5, 2, 2, 60.0),
+    (8, 6, 1, 2, 35.0),
+    (9, 7, 3, 1, 25.0);
