@@ -62,7 +62,7 @@ assertAnnotated(WhiteMoveState.class, StatePattern.ConcreteState.class);
 
 ## 3. Parte 2: boletín de ejercicios tipo examen
 
-El enunciado completo está en el boletín (documento aparte). Resumen:
+El enunciado completo, con ejemplos y soluciones comentadas, está en el [boletín](https://claude.ai/artifact/TevpSchzD8okKLwDVHyAEf). Resumen:
 
 | Ej. | Dominio | Patrones | Paquete | Test |
 |-----|---------|----------|---------|------|
