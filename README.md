@@ -24,7 +24,7 @@ Necesitas un **JDK 17 o superior** (`java -version`). Maven no hace falta: el pr
 
 ```bash
 git clone -b practica-patrones --single-branch \
-    https://github.com/0electricista/design-patterns-applications.git practica-patrones
+    https://github.com/0electricista/design-patterns-applications2.git practica-patrones
 cd practica-patrones
 
 ./mvnw test                                   # todos los tests   (en Windows: mvnw.cmd test)
