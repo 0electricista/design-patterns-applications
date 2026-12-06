@@ -1,28 +1,38 @@
 package es.us.dp1.boletin.ej2;
 
+import java.util.ArrayList;
 import java.util.List;
 
-// TODO anotaciones jpatterns
+import org.jpatterns.gof.CommandPattern;
+import org.jpatterns.gof.CompositePattern;
+
+@CompositePattern.Composite
+@CommandPattern.ConcreteCommand
 public class Macro implements Comando {
 
+    private final String nombre;
+    private final List<Comando> comandos = new ArrayList<>();
+
     public Macro(String nombre) {
+        this.nombre = nombre;
     }
 
     public Macro anadir(Comando comando) {
-        throw new UnsupportedOperationException("TODO");
+        comandos.add(comando);
+        return this;
     }
 
     @Override
     public void ejecutar() {
-        throw new UnsupportedOperationException("TODO");
+        comandos.forEach(Comando::ejecutar);
     }
 
     @Override
     public void deshacer() {
-        throw new UnsupportedOperationException("TODO");
+        for (int i = comandos.size() - 1; i >= 0; i--)
+            comandos.get(i).deshacer();
     }
 
-    public List<Comando> getComandos() {
-        throw new UnsupportedOperationException("TODO");
-    }
+    public String getNombre() { return nombre; }
+    public List<Comando> getComandos() { return List.copyOf(comandos); }
 }

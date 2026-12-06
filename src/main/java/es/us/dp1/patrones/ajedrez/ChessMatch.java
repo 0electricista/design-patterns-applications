@@ -4,11 +4,18 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jpatterns.gof.BuilderPattern;
+import org.jpatterns.gof.CommandPattern;
+import org.jpatterns.gof.PrototypePattern;
+import org.jpatterns.gof.StatePattern;
+
 import es.us.dp1.patrones.command.Command;
 import es.us.dp1.patrones.state.ChessMatchState;
 
-// TODO anotaciones: esta clase juega un papel en Builder, Prototype, State y Command.
-//      Cuando hagas cada ejercicio, añade aquí la anotación jpatterns correspondiente.
+@BuilderPattern.Product
+@PrototypePattern.ConcretePrototype
+@StatePattern.Context
+@CommandPattern.Invoker
 public class ChessMatch implements Cloneable {
 
     private String name;
@@ -27,35 +34,34 @@ public class ChessMatch implements Cloneable {
 
     // ---------------------------------------------------------------- STATE
 
-    /**
-     * TODO STATE (Context): la partida no decide nada, DELEGA en su estado actual.
-     * Si no tiene estado, lanza IllegalStateException.
-     */
+    /** STATE (Context): delega en el estado actual. */
     public void movePiece(User user, int fromX, int fromY, int toX, int toY) {
-        throw new UnsupportedOperationException("TODO State: ChessMatch.movePiece()");
+        if (state == null)
+            throw new IllegalStateException("The match has no state");
+        state.movePiece(user, fromX, fromY, toX, toY);
     }
 
-    /**
-     * TODO STATE: guarda el nuevo estado y dile al estado cuál es su partida
-     * (newState.setMatch(this)). Ojo: newState puede ser null.
-     */
+    /** STATE: cambia el estado y le dice al nuevo estado cuál es su partida. */
     public void changeState(ChessMatchState newState) {
-        throw new UnsupportedOperationException("TODO State: ChessMatch.changeState()");
+        this.state = newState;
+        if (newState != null)
+            newState.setMatch(this);
     }
 
     // -------------------------------------------------------------- COMMAND
 
-    /** TODO COMMAND (Invoker): ejecuta el comando y guárdalo en commandsHistory. */
+    /** COMMAND (Invoker): ejecuta el comando y lo guarda en el historial. */
     public void executeCommand(Command command) {
-        throw new UnsupportedOperationException("TODO Command: ChessMatch.executeCommand()");
+        command.execute();
+        commandsHistory.add(command);
     }
 
-    /**
-     * TODO COMMAND (Invoker): saca el ÚLTIMO comando del historial y deshazlo.
-     * Si el historial está vacío lanza IllegalMoveException.
-     */
+    /** COMMAND (Invoker): deshace el último comando ejecutado. */
     public void undoLastCommand() {
-        throw new UnsupportedOperationException("TODO Command: ChessMatch.undoLastCommand()");
+        if (commandsHistory.isEmpty())
+            throw new IllegalMoveException("There are no movements to undo");
+        Command last = commandsHistory.remove(commandsHistory.size() - 1);
+        last.undo();
     }
 
     public List<Command> getCommandsHistory() {
@@ -65,13 +71,21 @@ public class ChessMatch implements Cloneable {
     // ------------------------------------------------------------ PROTOTYPE
 
     /**
-     * TODO PROTOTYPE: copia de la partida (para una revancha): copia nombre, jugadores,
-     * inicio, duración de turno y tipo, y CLONA el tablero (no lo compartas).
-     * La copia empieza sin estado y sin historial.
+     * PROTOTYPE: copia de la partida para "jugar una revancha" o explorar una
+     * variante. Mismos datos, pero tablero clonado en profundidad, sin estado
+     * ni historial.
      */
     @Override
     public ChessMatch clone() {
-        throw new UnsupportedOperationException("TODO Prototype: ChessMatch.clone()");
+        ChessMatch copy = new ChessMatch();
+        copy.setName(name);
+        copy.setCreator(creator);
+        copy.setOpponent(opponent);
+        copy.setStart(start);
+        copy.setTurnDuration(turnDuration);
+        copy.setType(type);
+        copy.setBoard(board == null ? null : board.clone());
+        return copy;
     }
 
     // ------------------------------------------------------ getters/setters

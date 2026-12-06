@@ -1,6 +1,8 @@
 package es.us.dp1.boletin.ej4;
 
-// TODO anotación jpatterns
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.Component
 public interface Cuota {
     double precio();
     String descripcion();

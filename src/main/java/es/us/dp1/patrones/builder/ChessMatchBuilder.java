@@ -2,10 +2,12 @@ package es.us.dp1.patrones.builder;
 
 import java.time.LocalDateTime;
 
+import org.jpatterns.gof.BuilderPattern;
+
 import es.us.dp1.patrones.ajedrez.ChessMatch;
 import es.us.dp1.patrones.ajedrez.User;
 
-// TODO anotación jpatterns: ¿qué rol del patrón Builder es esta interfaz?
+@BuilderPattern.Builder
 public interface ChessMatchBuilder {
     ChessMatchBuilder withName(String name);
     ChessMatchBuilder withCreator(User creator);

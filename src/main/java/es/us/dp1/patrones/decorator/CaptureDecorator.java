@@ -1,31 +1,42 @@
 package es.us.dp1.patrones.decorator;
 
+import org.jpatterns.gof.DecoratorPattern;
+
+import es.us.dp1.patrones.ajedrez.ChessBoard;
 import es.us.dp1.patrones.ajedrez.Piece;
 import es.us.dp1.patrones.command.Command;
 
-// TODO anotación jpatterns
+@DecoratorPattern.ConcreteDecorator
 public class CaptureDecorator extends CommandDecorator {
 
-    /** TODO: guarda la pieza capturada, su tablero y su nombre ("BLACK Pawn"). */
+    private final Piece capturedPiece;
+    private final ChessBoard board;
+    private final String capturedName;
+
     public CaptureDecorator(Command wrapped, Piece capturedPiece) {
         super(wrapped);
+        this.capturedPiece = capturedPiece;
+        this.board = capturedPiece.getBoard();
+        this.capturedName = capturedPiece.getColor() + " " + capturedPiece.getType().getName();
     }
 
-    /** TODO: quita la pieza capturada del tablero (y pon su board a null) y DESPUÉS ejecuta el envuelto. */
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO Decorator: captura");
+        // La pieza capturada sale del tablero ANTES de que el atacante ocupe su casilla
+        board.getPieces().remove(capturedPiece);
+        capturedPiece.setBoard(null);
+        super.execute();
     }
 
-    /** TODO: exactamente al revés que execute. */
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO Decorator: captura");
+        // Exactamente el orden inverso a execute
+        super.undo();
+        board.addPiece(capturedPiece);
     }
 
-    /** TODO: descripción del envuelto + " capturing BLACK Pawn" */
     @Override
     public String toString() {
-        return super.toString();
+        return super.toString() + " capturing " + capturedName;
     }
 }

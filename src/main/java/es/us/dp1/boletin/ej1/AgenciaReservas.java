@@ -1,13 +1,16 @@
 package es.us.dp1.boletin.ej1;
 
-// TODO anotación jpatterns
+import org.jpatterns.gof.BuilderPattern;
+
+@BuilderPattern.Director(participants = { Reserva.class, ReservaEscapadaBuilder.class,
+        ReservaNegociosBuilder.class })
 public class AgenciaReservas {
 
     public Reserva crearEscapadaFinDeSemana(String cliente) {
-        throw new UnsupportedOperationException("TODO");
+        return new ReservaEscapadaBuilder().paraCliente(cliente).noches(2).build();
     }
 
     public Reserva crearViajeNegocios(String cliente, int noches) {
-        throw new UnsupportedOperationException("TODO");
+        return new ReservaNegociosBuilder().paraCliente(cliente).noches(noches).build();
     }
 }

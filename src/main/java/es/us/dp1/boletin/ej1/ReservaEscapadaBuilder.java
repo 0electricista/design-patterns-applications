@@ -1,25 +1,16 @@
 package es.us.dp1.boletin.ej1;
 
-// TODO anotación jpatterns. Mira el enunciado: ¿qué tienen en común los dos builders? (evita duplicar código)
-public class ReservaEscapadaBuilder implements ReservaBuilder {
+import org.jpatterns.gof.BuilderPattern;
+
+@BuilderPattern.ConcreteBuilder(participants = { Reserva.class })
+public class ReservaEscapadaBuilder extends AbstractReservaBuilder {
 
     @Override
-    public ReservaBuilder paraCliente(String cliente) {
-        throw new UnsupportedOperationException("TODO");
-    }
+    protected TipoHabitacion habitacion() { return TipoHabitacion.DOBLE; }
 
     @Override
-    public ReservaBuilder noches(int noches) {
-        throw new UnsupportedOperationException("TODO");
-    }
+    protected Regimen regimen() { return Regimen.MEDIA_PENSION; }
 
     @Override
-    public ReservaBuilder conExtra(String extra) {
-        throw new UnsupportedOperationException("TODO");
-    }
-
-    @Override
-    public Reserva build() {
-        throw new UnsupportedOperationException("TODO");
-    }
+    protected String extraIncluido() { return "Late checkout"; }
 }

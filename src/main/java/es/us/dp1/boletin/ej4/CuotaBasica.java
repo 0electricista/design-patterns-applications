@@ -1,7 +1,9 @@
 package es.us.dp1.boletin.ej4;
 
-// TODO anotación jpatterns
+import org.jpatterns.gof.DecoratorPattern;
+
+@DecoratorPattern.ConcreteComponent
 public class CuotaBasica implements Cuota {
-    @Override public double precio() { throw new UnsupportedOperationException("TODO"); }
-    @Override public String descripcion() { throw new UnsupportedOperationException("TODO"); }
+    @Override public double precio() { return 30.0; }
+    @Override public String descripcion() { return "Cuota básica"; }
 }

@@ -2,17 +2,27 @@ package es.us.dp1.patrones.builder;
 
 import java.util.Set;
 
+import org.jpatterns.gof.BuilderPattern;
+
+import es.us.dp1.patrones.ajedrez.ChessMatch;
 import es.us.dp1.patrones.ajedrez.ChessMatchType;
 
-// TODO anotación jpatterns (con participants)
+@BuilderPattern.Director(participants = { ChessMatch.class, StandardChessMatchBuilder.class,
+        SpeedyChessMatchBuilder.class })
 public class ChessMatchBuilderDirector {
 
     /**
-     * TODO BUILDER: devuelve el builder adecuado para el tipo (un builder NUEVO cada vez).
-     * Si type es null -> IllegalArgumentException.
+     * Devuelve un builder NUEVO cada vez. (En la live coding se guardaban dos
+     * instancias en un Map: funciona, pero los datos de una partida se quedan
+     * "pegados" en el builder para la siguiente.)
      */
     public ChessMatchBuilder ofType(ChessMatchType type) {
-        throw new UnsupportedOperationException("TODO Builder: ofType");
+        if (type == null)
+            throw new IllegalArgumentException("Unsupported match type: null");
+        return switch (type) {
+            case STANDARD -> new StandardChessMatchBuilder();
+            case SPEEDY -> new SpeedyChessMatchBuilder();
+        };
     }
 
     public Set<ChessMatchType> getSupportedMatchTypes() {

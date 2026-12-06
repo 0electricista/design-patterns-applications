@@ -1,6 +1,8 @@
 package es.us.dp1.boletin.ej2;
 
-// TODO anotación jpatterns. (Esta clase ya está hecha: es el objeto sobre el que actúan los comandos.)
+import org.jpatterns.gof.CommandPattern;
+
+@CommandPattern.Receiver
 public class Documento {
 
     private final StringBuilder contenido = new StringBuilder();

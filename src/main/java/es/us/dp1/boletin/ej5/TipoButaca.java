@@ -1,14 +1,24 @@
 package es.us.dp1.boletin.ej5;
 
-// TODO anotación jpatterns. Piensa qué hace falta para que se pueda COMPARTIR sin peligro.
-public class TipoButaca {
+import org.jpatterns.gof.FlyweightPattern;
 
-    TipoButaca(CategoriaButaca categoria) {
+/** Estado intrínseco, compartido por miles de butacas: inmutable. */
+@FlyweightPattern.Flyweight
+public final class TipoButaca {
+
+    private final CategoriaButaca categoria;
+    private final double precio;
+
+    TipoButaca(CategoriaButaca categoria) { // solo la fábrica lo crea
+        this.categoria = categoria;
+        this.precio = categoria.getPrecioBase();
     }
 
-    public CategoriaButaca getCategoria() { throw new UnsupportedOperationException("TODO"); }
-    public double getPrecio() { throw new UnsupportedOperationException("TODO"); }
+    public CategoriaButaca getCategoria() { return categoria; }
+    public double getPrecio() { return precio; }
 
-    /** "NORMAL F3-14": recibe el estado extrínseco como parámetros. */
-    public String etiqueta(int fila, int numero) { throw new UnsupportedOperationException("TODO"); }
+    /** Operación que recibe el estado extrínseco (fila y número) como parámetros. */
+    public String etiqueta(int fila, int numero) {
+        return categoria + " F" + fila + "-" + numero;
+    }
 }

@@ -1,33 +1,47 @@
 package es.us.dp1.patrones.command;
 
+import org.jpatterns.gof.CommandPattern;
+import org.jpatterns.gof.CompositePattern;
+
 import es.us.dp1.patrones.ajedrez.Piece;
 
-// TODO anotaciones jpatterns (Command y, más adelante, Composite)
+@CommandPattern.ConcreteCommand
+@CompositePattern.Leaf
 public class MovePieceCommand implements Command {
 
-    /**
-     * TODO COMMAND: guarda la pieza, su posición ACTUAL (from) y el destino (to).
-     * Guarda también el nombre "COLOR Tipo" (p. ej. "WHITE Knight") para la descripción,
-     * porque el tipo de la pieza podría cambiar después (promoción).
-     */
+    private final Piece piece; // el Receiver
+    private final int fromX;
+    private final int fromY;
+    private final int toX;
+    private final int toY;
+    // Se guarda el nombre porque el tipo de la pieza puede cambiar (promoción)
+    private final String pieceName;
+
     public MovePieceCommand(Piece piece, int toX, int toY) {
+        this.piece = piece;
+        this.fromX = piece.getXPosition();
+        this.fromY = piece.getYPosition();
+        this.toX = toX;
+        this.toY = toY;
+        this.pieceName = piece.getColor() + " " + piece.getType().getName();
     }
 
-    // TODO COMMAND: coloca la pieza en el destino
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO Command: execute");
+        piece.setXPosition(toX);
+        piece.setYPosition(toY);
     }
 
-    // TODO COMMAND: devuelve la pieza a su origen
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO Command: undo");
+        piece.setXPosition(fromX);
+        piece.setYPosition(fromY);
     }
 
-    // TODO COMMAND: "WHITE Knight from (2, 1) to (3, 3)"
+    public Piece getPiece() { return piece; }
+
     @Override
     public String toString() {
-        return super.toString();
+        return pieceName + " from (" + fromX + ", " + fromY + ") to (" + toX + ", " + toY + ")";
     }
 }

@@ -1,28 +1,35 @@
 package es.us.dp1.patrones.decorator;
 
+import org.jpatterns.gof.DecoratorPattern;
+
 import es.us.dp1.patrones.command.Command;
 
-/**
- * TODO DECORATOR: un decorador ES un Command y además TIENE (envuelve) un Command.
- * Por defecto delega execute, undo y toString en el comando envuelto.
- */
-// TODO anotación jpatterns
+/** Es un Command y además TIENE un Command: por defecto delega todo en él. */
+@DecoratorPattern.Decorator
 public abstract class CommandDecorator implements Command {
 
+    private final Command wrapped;
+
     protected CommandDecorator(Command wrapped) {
+        this.wrapped = wrapped;
     }
 
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO Decorator");
+        wrapped.execute();
     }
 
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO Decorator");
+        wrapped.undo();
     }
 
     public Command getWrapped() {
-        throw new UnsupportedOperationException("TODO Decorator");
+        return wrapped;
+    }
+
+    @Override
+    public String toString() {
+        return wrapped.toString();
     }
 }

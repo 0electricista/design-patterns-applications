@@ -1,23 +1,44 @@
 package es.us.dp1.boletin.ej3;
 
+import java.util.ArrayList;
 import java.util.List;
 
-// TODO anotación jpatterns
+import org.jpatterns.gof.StatePattern;
+
+@StatePattern.Context
 public class Ticket {
 
-    /** Un ticket nuevo empieza en ABIERTO (y eso ya cuenta en el historial). */
+    private final String titulo;
+    private EstadoTicket estado;
+    private String tecnico;
+    private String solucion;
+    private int reaperturas;
+    private final List<String> historial = new ArrayList<>();
+
     public Ticket(String titulo) {
+        this.titulo = titulo;
+        cambiarEstado(new Abierto());
     }
 
-    public void asignar(String tecnico) { throw new UnsupportedOperationException("TODO"); }
-    public void resolver(String solucion) { throw new UnsupportedOperationException("TODO"); }
-    public void cerrar() { throw new UnsupportedOperationException("TODO"); }
-    public void reabrir() { throw new UnsupportedOperationException("TODO"); }
+    // ---- Operaciones: el Context solo delega ----
+    public void asignar(String tecnico) { estado.asignar(this, tecnico); }
+    public void resolver(String solucion) { estado.resolver(this, solucion); }
+    public void cerrar() { estado.cerrar(this); }
+    public void reabrir() { estado.reabrir(this); }
 
-    public String getNombreEstado() { throw new UnsupportedOperationException("TODO"); }
-    public EstadoTicket getEstado() { throw new UnsupportedOperationException("TODO"); }
-    public List<String> getHistorial() { throw new UnsupportedOperationException("TODO"); }
-    public String getTecnico() { throw new UnsupportedOperationException("TODO"); }
-    public String getSolucion() { throw new UnsupportedOperationException("TODO"); }
-    public int getReaperturas() { throw new UnsupportedOperationException("TODO"); }
+    void cambiarEstado(EstadoTicket nuevo) {
+        this.estado = nuevo;
+        historial.add(nuevo.nombre());
+    }
+
+    public String getNombreEstado() { return estado.nombre(); }
+    public EstadoTicket getEstado() { return estado; }
+    public List<String> getHistorial() { return List.copyOf(historial); }
+    public String getTitulo() { return titulo; }
+    public String getTecnico() { return tecnico; }
+    void setTecnico(String tecnico) { this.tecnico = tecnico; }
+    public String getSolucion() { return solucion; }
+    void setSolucion(String solucion) { this.solucion = solucion; }
+    public int getReaperturas() { return reaperturas; }
+    void setReaperturas(int reaperturas) { this.reaperturas = reaperturas; }
 }

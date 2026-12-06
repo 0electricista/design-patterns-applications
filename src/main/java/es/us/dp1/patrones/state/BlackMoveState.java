@@ -1,26 +1,25 @@
 package es.us.dp1.patrones.state;
 
+import org.jpatterns.gof.StatePattern;
+
 import es.us.dp1.patrones.ajedrez.PieceColor;
 import es.us.dp1.patrones.ajedrez.User;
 
-// TODO anotación jpatterns
+@StatePattern.ConcreteState
 public class BlackMoveState extends ChessMatchState {
 
-    // TODO STATE: ¿qué color se mueve en este turno?
     @Override
     public PieceColor expectedTargetColor() {
-        throw new UnsupportedOperationException("TODO State");
+        return PieceColor.BLACK;
     }
 
-    // TODO STATE: ¿qué jugador mueve? (creator = blancas, opponent = negras)
     @Override
     public User expectedMovingPlayer() {
-        throw new UnsupportedOperationException("TODO State");
+        return match.getOpponent();
     }
 
-    // TODO STATE: ¿a qué estado se pasa después de mover?
     @Override
     public ChessMatchState nextState() {
-        throw new UnsupportedOperationException("TODO State");
+        return new WhiteMoveState();
     }
 }

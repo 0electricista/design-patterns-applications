@@ -1,9 +1,20 @@
 package es.us.dp1.boletin.ej5;
 
-// TODO anotación jpatterns
+import java.util.EnumMap;
+import java.util.Map;
+
+import org.jpatterns.gof.FlyweightPattern;
+
+@FlyweightPattern.FlyweightFactory
 public class FabricaTiposButaca {
 
-    public TipoButaca obtener(CategoriaButaca categoria) { throw new UnsupportedOperationException("TODO"); }
+    private final Map<CategoriaButaca, TipoButaca> tipos = new EnumMap<>(CategoriaButaca.class);
 
-    public int tiposCreados() { throw new UnsupportedOperationException("TODO"); }
+    public TipoButaca obtener(CategoriaButaca categoria) {
+        return tipos.computeIfAbsent(categoria, TipoButaca::new);
+    }
+
+    public int tiposCreados() {
+        return tipos.size();
+    }
 }

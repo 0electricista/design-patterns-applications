@@ -1,6 +1,8 @@
 package es.us.dp1.boletin.ej1;
 
-// TODO anotación jpatterns
+import org.jpatterns.gof.BuilderPattern;
+
+@BuilderPattern.Builder
 public interface ReservaBuilder {
     ReservaBuilder paraCliente(String cliente);
     ReservaBuilder noches(int noches);

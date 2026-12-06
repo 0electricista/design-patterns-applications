@@ -1,21 +1,24 @@
 package es.us.dp1.patrones.flyweight;
 
+import java.util.HashMap;
+import java.util.Map;
+
+import org.jpatterns.gof.FlyweightPattern;
+
 import es.us.dp1.patrones.ajedrez.PieceColor;
 import es.us.dp1.patrones.ajedrez.PieceType;
 
-// TODO anotación jpatterns
+@FlyweightPattern.FlyweightFactory
 public class PieceFlyweightFactory {
 
-    /**
-     * TODO FLYWEIGHT: si ya existe el flyweight para (type, color) devuélvelo;
-     * si no, créalo, guárdalo en un Map y devuélvelo. (Pista: computeIfAbsent)
-     */
+    private final Map<String, PieceFlyweight> pool = new HashMap<>();
+
+    /** Si ya existe el flyweight para (tipo, color) lo reutiliza; si no, lo crea y lo guarda. */
     public PieceFlyweight get(PieceType type, PieceColor color) {
-        throw new UnsupportedOperationException("TODO Flyweight: get");
+        return pool.computeIfAbsent(type + "-" + color, key -> new PieceFlyweight(type, color));
     }
 
-    /** TODO: cuántos flyweights distintos se han creado. */
     public int poolSize() {
-        throw new UnsupportedOperationException("TODO Flyweight: poolSize");
+        return pool.size();
     }
 }

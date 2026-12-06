@@ -1,40 +1,47 @@
 package es.us.dp1.patrones.composite;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import org.jpatterns.gof.CompositePattern;
 
 import es.us.dp1.patrones.command.Command;
 
-/** TODO COMPOSITE: un comando formado por otros comandos (que a su vez pueden ser compuestos). */
-// TODO anotación jpatterns
+@CompositePattern.Composite
 public class CompositeCommand implements Command {
 
+    private final String label;
+    private final List<Command> children = new ArrayList<>();
+
     public CompositeCommand(String label, Command... commands) {
+        this.label = label;
+        this.children.addAll(List.of(commands));
     }
 
-    /** TODO: añade un hijo y devuelve this. */
     public CompositeCommand add(Command command) {
-        throw new UnsupportedOperationException("TODO Composite");
+        children.add(command);
+        return this;
     }
 
-    /** TODO: ejecuta los hijos en orden. */
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO Composite");
+        children.forEach(Command::execute);
     }
 
-    /** TODO: deshace los hijos en orden INVERSO. */
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO Composite");
+        // Los hijos se deshacen en orden INVERSO
+        for (int i = children.size() - 1; i >= 0; i--)
+            children.get(i).undo();
     }
 
     public List<Command> getChildren() {
-        throw new UnsupportedOperationException("TODO Composite");
+        return List.copyOf(children);
     }
 
-    /** TODO: "label: hijo1 + hijo2 + ..." */
     @Override
     public String toString() {
-        return super.toString();
+        return label + ": " + children.stream().map(Command::toString).collect(Collectors.joining(" + "));
     }
 }

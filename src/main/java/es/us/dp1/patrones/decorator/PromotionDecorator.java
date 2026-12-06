@@ -1,32 +1,39 @@
 package es.us.dp1.patrones.decorator;
 
+import org.jpatterns.gof.DecoratorPattern;
+
 import es.us.dp1.patrones.ajedrez.Piece;
 import es.us.dp1.patrones.ajedrez.PieceType;
 import es.us.dp1.patrones.command.Command;
 
-// TODO anotación jpatterns
+@DecoratorPattern.ConcreteDecorator
 public class PromotionDecorator extends CommandDecorator {
 
-    /** TODO: guarda la pieza, su tipo ORIGINAL y el tipo al que promociona. */
+    private final Piece promotedPiece;
+    private final PieceType originalType;
+    private final PieceType promotedType;
+
     public PromotionDecorator(Command wrapped, Piece promotedPiece, PieceType promotedType) {
         super(wrapped);
+        this.promotedPiece = promotedPiece;
+        this.originalType = promotedPiece.getType();
+        this.promotedType = promotedType;
     }
 
-    /** TODO: ejecuta el envuelto y cambia el tipo de la pieza. */
     @Override
     public void execute() {
-        throw new UnsupportedOperationException("TODO Decorator: promoción");
+        super.execute();
+        promotedPiece.setType(promotedType);
     }
 
-    /** TODO: al revés. */
     @Override
     public void undo() {
-        throw new UnsupportedOperationException("TODO Decorator: promoción");
+        promotedPiece.setType(originalType);
+        super.undo();
     }
 
-    /** TODO: descripción del envuelto + " promoting to Queen" */
     @Override
     public String toString() {
-        return super.toString();
+        return super.toString() + " promoting to " + promotedType.getName();
     }
 }

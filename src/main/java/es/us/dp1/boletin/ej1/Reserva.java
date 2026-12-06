@@ -3,8 +3,12 @@ package es.us.dp1.boletin.ej1;
 import java.util.ArrayList;
 import java.util.List;
 
-// TODO anotaciones jpatterns (requisitos A y B)
-public class Reserva {
+import org.jpatterns.gof.BuilderPattern;
+import org.jpatterns.gof.PrototypePattern;
+
+@BuilderPattern.Product
+@PrototypePattern.ConcretePrototype
+public class Reserva implements Cloneable {
 
     public static final double PRECIO_EXTRA = 15.0;
 
@@ -14,15 +18,21 @@ public class Reserva {
     private int noches;
     private List<String> extras = new ArrayList<>();
 
-    /** TODO A: noches * (precio por noche de la habitación + suplemento del régimen) + 15 € por extra. */
     public double precioTotal() {
-        throw new UnsupportedOperationException("TODO");
+        return noches * (habitacion.getPrecioNoche() + regimen.getSuplementoNoche())
+                + PRECIO_EXTRA * extras.size();
     }
 
-    /** TODO B: copia PROFUNDA (la lista de extras de la copia tiene que ser otra lista). */
+    /** Copia profunda: la lista de extras de la copia es OTRA lista. */
     @Override
     public Reserva clone() {
-        throw new UnsupportedOperationException("TODO");
+        try {
+            Reserva copia = (Reserva) super.clone(); // copia superficial de todos los campos
+            copia.extras = new ArrayList<>(extras);  // ...y arreglamos lo que es mutable
+            return copia;
+        } catch (CloneNotSupportedException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     public String getCliente() { return cliente; }

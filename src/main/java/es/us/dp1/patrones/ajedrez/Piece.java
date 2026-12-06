@@ -1,6 +1,8 @@
 package es.us.dp1.patrones.ajedrez;
 
-// TODO anotación jpatterns (ejercicio Prototype)
+import org.jpatterns.gof.PrototypePattern;
+
+@PrototypePattern.ConcretePrototype
 public class Piece implements Cloneable {
 
     private int xPosition;
@@ -20,13 +22,14 @@ public class Piece implements Cloneable {
     }
 
     /**
-     * TODO PROTOTYPE: devuelve una copia de la pieza (mismo color, tipo y posición).
-     * La copia NO debe pertenecer a ningún tablero (board = null): ya se lo asignará
-     * el tablero que se esté clonando.
+     * PROTOTYPE: copia de la pieza. La copia NO pertenece a ningún tablero
+     * (el tablero que se clona es quien se la asigna).
      */
     @Override
     public Piece clone() {
-        throw new UnsupportedOperationException("TODO Prototype: Piece.clone()");
+        Piece copy = new Piece(color, type, xPosition, yPosition);
+        copy.setBoard(null);
+        return copy;
     }
 
     public int getXPosition() { return xPosition; }

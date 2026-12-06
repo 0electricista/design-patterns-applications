@@ -1,23 +1,31 @@
 package es.us.dp1.patrones.state;
 
+import org.jpatterns.gof.StatePattern;
+
 import es.us.dp1.patrones.ajedrez.ChessMatch;
+import es.us.dp1.patrones.ajedrez.IllegalMoveException;
+import es.us.dp1.patrones.ajedrez.Piece;
 import es.us.dp1.patrones.ajedrez.PieceColor;
 import es.us.dp1.patrones.ajedrez.User;
 
-// TODO anotación jpatterns
+@StatePattern.State
 public abstract class ChessMatchState {
 
     protected ChessMatch match;
 
     /**
-     * TODO STATE (método plantilla, común a todos los estados):
-     *  1. si user no es expectedMovingPlayer() -> IllegalMoveException("It is not your turn!")
-     *  2. busca la pieza en (fromX, fromY); si no hay o no es de expectedTargetColor() -> IllegalMoveException
-     *  3. mueve la pieza a (toX, toY)
-     *  4. match.changeState(nextState())
+     * Método plantilla: la lógica es común y lo que cambia según el estado
+     * (qué jugador, qué color, cuál es el siguiente estado) lo dan las subclases.
      */
     public void movePiece(User user, int fromX, int fromY, int toX, int toY) {
-        throw new UnsupportedOperationException("TODO State: ChessMatchState.movePiece()");
+        if (!expectedMovingPlayer().equals(user))
+            throw new IllegalMoveException("It is not your turn!");
+        Piece piece = match.getBoard().getPieceAt(fromX, fromY);
+        if (piece == null || piece.getColor() != expectedTargetColor())
+            throw new IllegalMoveException("You cannot move other player's pieces");
+        piece.setXPosition(toX);
+        piece.setYPosition(toY);
+        match.changeState(nextState());
     }
 
     public abstract PieceColor expectedTargetColor();

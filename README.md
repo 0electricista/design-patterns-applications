@@ -1,5 +1,7 @@
 # Práctica de patrones de diseño (DP1)
 
+> **Rama de SOLUCIONES.** Todo el código está resuelto y los 67 tests pasan. Si aún no lo has intentado, vuelve a la rama `practica-patrones`.
+
 Proyecto Java pequeño e independiente (sin Spring ni base de datos) para practicar **los 7 patrones de la live coding** de la app de ajedrez (`gii-is-DP1/design-patterns-applications`) y un **boletín de 5 ejercicios nivel examen**, todos con anotaciones **jpatterns** comprobadas por los tests, igual que en el Control Check.
 
 Todo empieza en **rojo** (67 tests fallando). Tu trabajo es ponerlos en verde.

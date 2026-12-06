@@ -1,6 +1,10 @@
 package es.us.dp1.patrones.command;
 
-// TODO anotaciones jpatterns: esta interfaz tiene un rol en Command y (más adelante) otro en Composite
+import org.jpatterns.gof.CommandPattern;
+import org.jpatterns.gof.CompositePattern;
+
+@CommandPattern.Command
+@CompositePattern.Component
 public interface Command {
     void execute();
     void undo();

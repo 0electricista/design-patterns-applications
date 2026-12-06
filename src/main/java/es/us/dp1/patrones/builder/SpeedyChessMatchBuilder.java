@@ -1,13 +1,18 @@
 package es.us.dp1.patrones.builder;
 
-import es.us.dp1.patrones.ajedrez.ChessMatch;
+import org.jpatterns.gof.BuilderPattern;
 
-// TODO anotación jpatterns
+import es.us.dp1.patrones.ajedrez.ChessMatch;
+import es.us.dp1.patrones.ajedrez.ChessMatchType;
+
+@BuilderPattern.ConcreteBuilder(participants = { ChessMatch.class })
 public class SpeedyChessMatchBuilder extends StandardChessMatchBuilder {
 
-    /** TODO BUILDER: igual que la estándar pero type = SPEEDY y turnDuration = 120. (Pista: super.build()) */
     @Override
     public ChessMatch build() {
-        throw new UnsupportedOperationException("TODO Builder: SpeedyChessMatchBuilder.build()");
+        ChessMatch match = super.build();
+        match.setType(ChessMatchType.SPEEDY);
+        match.setTurnDuration(120L);
+        return match;
     }
 }

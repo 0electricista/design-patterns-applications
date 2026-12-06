@@ -2,6 +2,8 @@ package es.us.dp1.patrones.flyweight;
 
 import java.util.List;
 
+import org.jpatterns.gof.FlyweightPattern;
+
 import es.us.dp1.patrones.ajedrez.ChessBoard;
 import es.us.dp1.patrones.ajedrez.Piece;
 import es.us.dp1.patrones.ajedrez.PieceColor;
@@ -10,11 +12,8 @@ import es.us.dp1.patrones.ajedrez.PieceType;
 /**
  * Estado INTRÍNSECO (compartido e inmutable): tipo, color y reglas de movimiento.
  * El estado EXTRÍNSECO (tablero y coordenadas) llega como parámetro.
- *
- * Las reglas de movimiento ya están hechas (son ajedrez, no el patrón).
- * Fíjate en lo que hace de esto un flyweight: final, campos final, constructor de paquete.
  */
-// TODO anotación jpatterns
+@FlyweightPattern.Flyweight
 public final class PieceFlyweight {
 
     private static final List<int[]> STRAIGHT = List.of(new int[] { 1, 0 }, new int[] { -1, 0 },

@@ -1,8 +1,12 @@
 package es.us.dp1.patrones.composite;
 
 import es.us.dp1.patrones.ajedrez.ChessBoard;
+import es.us.dp1.patrones.ajedrez.IllegalMoveException;
+import es.us.dp1.patrones.ajedrez.Piece;
 import es.us.dp1.patrones.ajedrez.PieceColor;
+import es.us.dp1.patrones.ajedrez.PieceType;
 import es.us.dp1.patrones.command.Command;
+import es.us.dp1.patrones.command.MovePieceCommand;
 
 /** El enroque corto son DOS movimientos que se hacen (y deshacen) como uno solo. */
 public final class Castling {
@@ -10,12 +14,15 @@ public final class Castling {
     private Castling() {
     }
 
-    /**
-     * TODO COMPOSITE: enroque corto en la fila 1 (blancas) u 8 (negras).
-     *  - Rey en columna 5 y torre en columna 8; columnas 6 y 7 vacías. Si no -> IllegalMoveException.
-     *  - Devuelve un CompositeCommand con etiqueta "Castling" con: rey 5 -> 7 y torre 8 -> 6.
-     */
     public static Command kingSide(ChessBoard board, PieceColor color) {
-        throw new UnsupportedOperationException("TODO Composite: Castling.kingSide");
+        int row = color == PieceColor.WHITE ? 1 : 8;
+        Piece king = board.getPieceAt(5, row);
+        Piece rook = board.getPieceAt(8, row);
+        if (king == null || king.getType() != PieceType.KING || rook == null || rook.getType() != PieceType.ROOK
+                || board.getPieceAt(6, row) != null || board.getPieceAt(7, row) != null)
+            throw new IllegalMoveException("Castling not allowed");
+        return new CompositeCommand("Castling",
+                new MovePieceCommand(king, 7, row),
+                new MovePieceCommand(rook, 6, row));
     }
 }
